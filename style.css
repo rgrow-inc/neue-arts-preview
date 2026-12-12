@@ -385,6 +385,8 @@ html {scroll-padding-top:calc(var(--masthead-block,var(--masthead-height)) + 12p
 #menu[open] {display:flex;flex-direction:column}
 .menu-head {flex:none;position:sticky;top:0;z-index:1;background:var(--white)}
 #menu .menu-head :focus-visible {outline-color:var(--navy)}
+#menu .menu-btn {outline:none;-webkit-tap-highlight-color:transparent}
+#menu .menu-btn:focus-visible .menu-lines i {box-shadow:0 0 0 1px currentColor}
 .menu-panel {
   position:relative;isolation:isolate;flex:1 0 auto;margin:0 6px 6px;
   display:grid;align-content:center;border-radius:clamp(16px,4vw,28px);
