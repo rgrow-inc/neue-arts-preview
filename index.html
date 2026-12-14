@@ -70,24 +70,58 @@
 })();
 </script><a class="skip" href="#main">本文へ</a><header class="masthead masthead-home" inert><div class="head-inner"><a class="brand" href="index.html" aria-label="ノイエアーツ トップ"><img src="assets/logo-wide.svg" alt="NEUE ARTS"></a><nav class="desktop" aria-label="主要メニュー"><a href="index.html" aria-current="page"><span lang="en">TOP</span><small>トップ</small></a><a href="news.html"><span lang="en">NEWS</span><small>お知らせ</small></a><a href="cast.html"><span lang="en">CAST</span><small>所属俳優</small></a><a href="company.html"><span lang="en">COMPANY</span><small>会社概要</small></a><a href="contact.html"><span lang="en">CONTACT</span><small>お問い合わせ</small></a><a href="present.html"><span lang="en">PRESENT</span><small>ファンレター・プレゼント</small></a></nav><button class="menu-btn" aria-label="メニューを開く" aria-controls="menu" aria-haspopup="dialog" aria-expanded="false"><span class="menu-lines" aria-hidden="true"><i></i><i></i></span></button></div></header>
 <dialog id="menu" aria-label="サイトメニュー"><div class="head-inner menu-head"></div><div class="menu-panel"><div class="menu-content"><p class="menu-caption" lang="en"><span aria-hidden="true">◆</span> Navigation</p><nav><a href="index.html" aria-current="page"><span lang="en">TOP</span><small>トップ</small></a><a href="news.html"><span lang="en">NEWS</span><small>最新のお知らせ</small></a><a href="cast.html"><span lang="en">CAST</span><small>キャスト紹介</small></a><a href="company.html"><span lang="en">COMPANY</span><small>会社概要</small></a><a href="contact.html"><span lang="en">CONTACT</span><small>お問い合わせ</small></a><a href="present.html"><span lang="en">PRESENT</span><small>ファンレター／プレゼント</small></a></nav></div></div></dialog>
-<main id="main"><section class="hero" aria-label="ノイエアーツ">
-        <div class="hero-mark">
-            <svg class="hero-orbits" viewBox="0 0 600 360" fill="none" aria-hidden="true">
-                <path class="orbit-trail" pathLength="100" d="M-50 220 Q220 -30 620 60"/>
-                <path class="orbit-trail orbit-return" pathLength="100" d="M-30 180 Q180 420 630 260"/>
-            </svg>
-            <img class="hero-logo" src="assets/logo-2line.svg" alt="NEUE ARTS" width="688" height="453">
-            <span class="hero-glint" aria-hidden="true"></span>
-            <svg class="hero-compass" aria-hidden="true" viewBox="0 0 160 40" fill="none" stroke="currentColor">
-                <ellipse cx="80" cy="20" rx="59" ry="11"/><ellipse cx="80" cy="20" rx="49" ry="8"/>
-                <path d="m80 2 3 15 31 3-31 3-3 15-3-15-31-3 31-3Z M12 20h136 M56 12l48 16 M56 28l48-16"/>
-            </svg>
-        </div>
+<main id="main"><section class="hero" aria-label="ノイエアーツ"><svg class="hero-stage" viewBox="0 0 800 455" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="logo-aura">
+      <stop stop-color="#e4c995" stop-opacity=".90"/>
+      <stop offset=".34" stop-color="#ceb796" stop-opacity=".76"/>
+      <stop offset=".58" stop-color="#af9a80" stop-opacity=".49"/>
+      <stop offset=".8" stop-color="#947e69" stop-opacity=".19"/>
+      <stop offset="1" stop-color="#897465" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="starlight">
+      <stop stop-color="#fffbe8"/><stop offset=".12" stop-color="#ffe8b7" stop-opacity=".94"/>
+      <stop offset=".42" stop-color="#ffcf87" stop-opacity=".35"/><stop offset="1" stop-color="#f6be7d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="comet-tail"><stop stop-color="#fbe5bf" stop-opacity="0"/><stop offset="1" stop-color="#fff0c9" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="compass-ray" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ffe7af" stop-opacity=".26"/><stop offset="1" stop-color="#f1cda2" stop-opacity="0"/></linearGradient>
+    <g id="comet">
+      <path d="M-90 7 Q-47 0 0 0 Q-44 2 -90 7" fill="url(#comet-tail)"/>
+      <circle r="8" fill="url(#starlight)"/><circle r="1.65" fill="#fff7d9"/>
+    </g>
+    <g id="compass-point"><path d="M0 -47 5 -6 0 0Z" fill="#ffe9bb"/><path d="M0 -47 -5 -6 0 0Z" fill="#a48865"/></g>
+  </defs>
+  <ellipse cx="400" cy="212" rx="338" ry="244" fill="url(#logo-aura)"/>
+  <image class="hero-logo" href="assets/logo-2line.svg" x="208" y="78" width="384" height="253"/>
+  <g class="hero-spark" transform="translate(406 202)">
+    <circle r="35" fill="url(#starlight)"/>
+    <path d="m0 -20 3.1 15.7 12.5 5-12.7 3.1L0 20-3.3 4.1-17 0l13.8-3.8Z" fill="#fff3d2"/>
+  </g>
+  <g class="hero-compass" transform="translate(400 386)">
+    <g fill="url(#compass-ray)"><path d="M-14 0 -179 77 -92 77Z M-5 0 -66 84 -29 84Z M2 0 0 85 18 85Z M9 0 61 79 102 79Z M15 0 144 71 182 71Z"/></g>
+    <g transform="scale(1 .405)" fill="none" stroke="#e4cca2">
+      <circle r="87" stroke-width="2.4"/><circle r="80" stroke-width="1"/><circle r="51" stroke-width="1.2"/>
+      <circle r="83" stroke-width="3" stroke-dasharray="1 7.7" opacity=".72"/>
+      <path d="M-92 0H92 M0 -92V92 M-59 -59 59 59 M-59 59 59 -59" opacity=".7"/>
+    </g>
+    <g transform="scale(1 .72)">
+      <use href="#compass-point"/><use href="#compass-point" transform="rotate(90)"/><use href="#compass-point" transform="rotate(180)"/><use href="#compass-point" transform="rotate(270)"/>
+      <g transform="scale(.68) rotate(45)"><use href="#compass-point"/><use href="#compass-point" transform="rotate(90)"/><use href="#compass-point" transform="rotate(180)"/><use href="#compass-point" transform="rotate(270)"/></g>
+    </g>
+    <g fill="#f5dfb5" font-family="Georgia,serif" font-size="11" text-anchor="middle">
+      <text y="-39">N</text><text x="103" y="3">E</text><text y="49">S</text><text x="-103" y="3">W</text>
+    </g>
+  </g>
+  <g class="hero-comets">
+    <g><animateMotion dur="3.15s" repeatCount="indefinite" rotate="auto" path="M650 110 Q470 -76 225 54 Q166 76 116 122"/><use href="#comet"/></g>
+    <g><animateMotion dur="3.15s" repeatCount="indefinite" rotate="auto" path="M-35 172 Q72 262 177 322 Q231 353 313 403"/><use href="#comet"/></g>
+  </g>
+</svg>
+</section>
         <div class="headline">
             <h1 aria-label="物語に欠かせない、確かな存在を創る。"><span class="copy-line"><span class="copy-unit">物語<small>に</small></span><small class="copy-unit">欠かせない、</small></span><span class="copy-line"><span class="copy-unit">確かな</span><span class="copy-unit">存在<small>を</small></span><span class="copy-unit copy-ending">創る。</span></span></h1>
             <p lang="en">New Light, New Artistry.</p>
-        </div>
-    </section><section id="news" class="home-news"><div class="wrap home-news-inner">
+        </div><section id="news" class="home-news"><div class="wrap home-news-inner">
         <div class="section-title"><p class="kicker"><i></i>最新のお知らせ</p><h2 lang="en">News</h2></div>
         <div class="news-summary"><ul class="news-list"><li data-category="出演情報">
             <a href="news-web-cm.html"><div class="news-identity"><img src="assets/cast-01-1566-card.webp" width="48" height="48" alt=""><span>今村 隼人</span></div>
