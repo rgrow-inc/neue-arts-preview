@@ -113,13 +113,18 @@ dialog::backdrop {background:rgb(17 34 64 / 80%)}
 .hero-stage {position:absolute;display:block;width:min(110vw,178svh);max-width:none;overflow:visible}
 .hero-spark,.hero-compass {animation:celestial-pulse 3.15s ease-in-out infinite}
 .hero-comets {animation:comet-pass 3.15s linear infinite}
+.hero-letter-glint {animation:letter-reflection 6.3s ease-in-out infinite}
+@keyframes letter-reflection {
+  0%,30% {transform:translateX(108px)}
+  67%,100% {transform:translateX(700px)}
+}
 @keyframes celestial-pulse {0%,100% {opacity:.96} 40% {opacity:.08} 75% {opacity:.9}}
 @keyframes comet-pass {0%,100% {opacity:0} 16%,76% {opacity:1}}
 @media (max-aspect-ratio:4/5) {
   .hero-stage {width:158vw}
 }
 @media (prefers-reduced-motion:reduce) {
-  .hero-comets {display:none}
+  .hero-comets,.hero-letter-glint {display:none}
 }
 .headline {padding:clamp(44px,7vw,96px) 5vw;text-align:center;background:var(--paper);color:var(--navy)}
 .headline h1 {font:400 clamp(28px,3vw,48px)/1.48 var(--mincho);letter-spacing:.075em}
