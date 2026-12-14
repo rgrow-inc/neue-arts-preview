@@ -1,5 +1,5 @@
 <!doctype html><html lang="ja"><head><meta name="robots" content="noindex,nofollow,noarchive"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>公式サイト | NEUE ARTS 株式会社ノイエアーツ</title><link rel="icon" href="assets/logo-icon.svg"><link rel="stylesheet" href="style.css?v=0.2.3"><script defer src="ui.js"></script></head>
+<title>公式サイト | NEUE ARTS 株式会社ノイエアーツ</title><link rel="icon" href="assets/logo-icon.svg"><link rel="stylesheet" href="style.css?v=0.2.4"><script defer src="ui.js?v=0.2.4"></script></head>
 <body><div id="brand-intro" aria-hidden="true" inert hidden><svg class="intro-logo" viewBox="0 0 687.847 452.794" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
   <defs>
     <radialGradient id="intro-star-light">
@@ -127,12 +127,16 @@
       <text y="-39">N</text><text x="103" y="3">E</text><text y="49">S</text><text x="-103" y="3">W</text>
     </g>
   </g>
-  <g class="hero-comets">
-    <g><animateMotion dur="3.15s" repeatCount="indefinite" rotate="auto" path="M650 110 Q470 -76 225 54 Q166 76 116 122"/><use href="#comet"/></g>
-    <g><animateMotion dur="3.15s" repeatCount="indefinite" rotate="auto" path="M-35 172 Q72 262 177 322 Q231 353 313 403"/><use href="#comet"/></g>
-  </g>
 </svg>
-</section>
+
+        <svg class="hero-comets" aria-hidden="true" focusable="false">
+          <g opacity="0">
+            <use href="#comet"/>
+            <animateMotion begin="indefinite" rotate="auto"/>
+            <animate attributeName="opacity" begin="indefinite" values="0;0.95;0.85;0"
+                     keyTimes="0;0.2;0.60;1" calcMode="spline" keySplines=".4 0 .6 1;0 0 1 1;.4 0 .6 1"/>
+          </g>
+        </svg></section>
         <div class="headline">
             <h1 aria-label="物語に欠かせない、確かな存在を創る。"><span class="copy-line"><span class="copy-unit">物語<small>に</small></span><small class="copy-unit">欠かせない、</small></span><span class="copy-line"><span class="copy-unit">確かな</span><span class="copy-unit">存在<small>を</small></span><span class="copy-unit copy-ending">創る。</span></span></h1>
             <p lang="en">New Light, New Artistry.</p>

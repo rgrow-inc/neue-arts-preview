@@ -42,6 +42,60 @@ new ResizeObserver(() => {
   document.documentElement.style.setProperty('--masthead-block', masthead.getBoundingClientRect().height + 'px');
 }).observe(masthead);
 
+const sky = document.querySelector('.hero-comets');
+if (sky) {
+  const trail = sky.firstElementChild.cloneNode(true);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const between = (min, max) => min + Math.random() * (max - min);
+  let timer;
+
+  function launchStar() {
+    const {width, height} = sky.getBoundingClientRect();
+    if (!width || !height || reducedMotion.matches || document.hidden) return;
+
+    // Fit the full trail and glow inside the frame throughout the curved path.
+    const scale = Math.min(1, Math.min(width, height) / 720) * between(.64, 1);
+    const margin = 100 * scale;
+    const left = between(margin, width * .36);
+    const right = between(width * .64, width - margin);
+    const fromLeft = Math.random() < .5;
+    const startX = fromLeft ? left : right;
+    const endX = fromLeft ? right : left;
+    const startY = between(margin, height * .56);
+    const endY = between(startY + height * .14, height - margin);
+    const bendY = between(Math.max(margin, startY - height * .12), endY);
+    const duration = between(1.65, 3.15).toFixed(2) + 's';
+
+    sky.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    const comet = trail.cloneNode(true);
+    const flight = comet.querySelector('animateMotion');
+    const fade = comet.querySelector('animate');
+    comet.querySelector('use').setAttribute('transform', `scale(${scale})`);
+    flight.setAttribute('path', `M ${startX} ${startY} Q ${(left + right) / 2} ${bendY} ${endX} ${endY}`);
+    flight.setAttribute('dur', duration);
+    fade.setAttribute('dur', duration);
+    sky.replaceChildren(comet);
+    fade.addEventListener('endEvent', scheduleStar, {once:true});
+    flight.beginElement();
+    fade.beginElement();
+  }
+
+  function scheduleStar() {
+    clearTimeout(timer);
+    if (!reducedMotion.matches && !document.hidden) {
+      timer = setTimeout(launchStar, between(600, 3000));
+    }
+  }
+
+  function resetSky() {
+    sky.replaceChildren();
+    scheduleStar();
+  }
+  reducedMotion.addEventListener('change', resetSky);
+  document.addEventListener('visibilitychange', resetSky);
+  scheduleStar();
+}
+
 function showDialog(dialog) {
   dialog.showModal();
   document.body.classList.add('modal-open');
