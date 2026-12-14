@@ -42,60 +42,6 @@ new ResizeObserver(() => {
   document.documentElement.style.setProperty('--masthead-block', masthead.getBoundingClientRect().height + 'px');
 }).observe(masthead);
 
-function setupPortraitReels() {
-  const tracks = [...hero.querySelectorAll('.reel-track')];
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  // Keep the speed in CSS pixels per second across changes in viewport size.
-  const pixelsPerSecond = 42;
-  const animations = tracks.map((track, index) => {
-    const start = index ? '-50%' : '0%';
-    const end = index ? '0%' : '-50%';
-    const animation = track.animate([
-      {transform:'translate3d(' + start + ',0,0)'},
-      {transform:'translate3d(' + end + ',0,0)'},
-    ], {duration:1000, iterations:Infinity, easing:'linear'});
-    animation.pause();
-    animation.currentTime = index ? 20 : 0;
-    return animation;
-  });
-  let visible = hero.getBoundingClientRect().bottom > 0;
-  let ready = false;
-
-  function sync() {
-    for (const animation of animations) {
-      if (ready && !preference.matches && visible && !document.hidden) animation.play();
-      else animation.pause();
-    }
-  }
-  function measure() {
-    tracks.forEach((track, i) => {
-      const animation = animations[i];
-      const duration = track.firstElementChild.getBoundingClientRect().width / pixelsPerSecond * 1000;
-      if (!duration) return;
-      const oldDuration = animation.effect.getTiming().duration;
-      if (duration === oldDuration) return;
-      const phase = (animation.currentTime % oldDuration) / oldDuration;
-      animation.effect.updateTiming({duration});
-      animation.currentTime = phase * duration;
-    });
-  }
-  measure();
-  new ResizeObserver(measure).observe(tracks[0].firstElementChild);
-  preference.addEventListener('change', sync);
-  document.addEventListener('visibilitychange', sync);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    sync();
-  }).observe(hero);
-  sync();
-  // Both sets, including their wraparound copies, are painted before movement starts.
-  Promise.allSettled([...hero.querySelectorAll('.reel-frame img')].map(image => image.decode())).then(() => {
-    ready = true;
-    sync();
-  });
-}
-if (hero) setupPortraitReels();
-
 function showDialog(dialog) {
   dialog.showModal();
   document.body.classList.add('modal-open');
