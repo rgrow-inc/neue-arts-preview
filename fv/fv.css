@@ -1,0 +1,85 @@
+.orbit,.curtain {
+  --center:51%;
+  height:100dvh;
+  background:#060d1d;
+}
+:is(.orbit,.curtain) canvas {
+  display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+.mark {
+  position:absolute;left:50%;top:var(--center);transform:translate(-50%,-50%);
+  width:min(46vw,86svh);pointer-events:none;
+}
+.mark svg {display:block;width:100%;overflow:visible}
+.mark path {fill:#f4f7ff}
+.mark path[fill="#A0A0A0"] {fill:#adc3dc}
+.orbit .mark path:last-child {
+  fill:#fff;filter:drop-shadow(0 0 6px #b2d6ff);
+}
+.orbit {
+  background:
+    radial-gradient(ellipse at 76% 27%,#41699938,transparent 49%),
+    radial-gradient(ellipse at 19% 82%,#24457875,transparent 55%),
+    radial-gradient(ellipse at 55% 56%,#0e2341,#040c1d 76%,#020918);
+}
+.orbit:not(.painted)::before {
+  content:"";position:absolute;top:var(--center);
+  width:86%;height:40%;border:1px solid #bedafb99;
+  border-radius:50%;transform:translateY(-50%) rotate(-14deg);
+  box-shadow:0 0 20px #88bcff33,inset 0 0 20px #90c2ff26;
+}
+.curtain {--center:49%;background:#040b19}
+.curtain::after {
+  content:"";position:absolute;inset:0 0 auto;pointer-events:none;
+  height:calc(var(--masthead-height) * 1.38);
+  background:linear-gradient(#030b1ac4,#030b1a94 48%,transparent);
+}
+.curtain:not(.painted) {
+  background:
+    radial-gradient(ellipse 42% 7% at 50% 80%,#e3bc8666,transparent),
+    linear-gradient(66deg,transparent 27%,#efcfa547 41%,transparent 49%),
+    linear-gradient(-63deg,transparent 26%,#ffda9f47 39%,transparent 48%),
+    radial-gradient(ellipse at 50% 70%,#21334f,#060d1d 70%);
+}
+.curtain .mark {width:min(31vw,53svh);filter:drop-shadow(0 3px 12px #06091266)}
+.curtain .mark path {fill:#fff9ed}
+.curtain .mark path[fill="#A0A0A0"] {fill:#e4bb86}
+.curtain .mark path.logo-star {fill:#ffe4af;filter:drop-shadow(0 0 6px #ffce85)}
+@media (max-aspect-ratio:1/1) {
+  .orbit .mark {width:68vw}
+  .curtain .mark {width:52vw}
+}
+@media (max-aspect-ratio:3/4) {
+  .orbit .mark {width:74vw}
+  .orbit:not(.painted)::before {height:59%;transform:translateY(-50%) rotate(22deg)}
+  .curtain .mark {width:63vw}
+}
+@media (max-height:480px) {
+  .orbit,.curtain {--center:54%}
+}
+.comparison {
+  position:absolute;z-index:5;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));
+  display:flex;align-items:center;gap:2px;padding:4px;
+  border:1px solid #ffffff40;border-radius:24px;background:rgba(7,14,27,.8);color:white;
+  font:500 12px/1.2 var(--sans);letter-spacing:.04em;
+}
+.comparison #options {display:flex;gap:2px}
+.comparison button,.comparison a {
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-width:36px;height:36px;border-radius:20px;padding:0 8px;
+}
+.comparison button {font:600 11px/1 var(--sans);letter-spacing:.06em;color:#c9d0dc}
+.comparison button:hover,.comparison a:hover {background:#ffffff20}
+.comparison :focus-visible {outline-color:white;outline-offset:0}
+.comparison a[aria-current] {background:#eef1f6;color:#10203b;padding:0 13px;font-weight:600}
+.comparison a:not([aria-current]) span,.comparison [aria-expanded=false]+#options {display:none}
+.comparison [aria-expanded=false] svg {transform:rotate(180deg)}
+@media (pointer:coarse) {
+  .comparison button,.comparison a {min-width:42px;height:42px}
+}
+@media (max-height:460px) {
+  .comparison {left:6px;bottom:6px;padding:2px}
+  .comparison a span {display:none}
+}
+
+@media(max-width:350px){.comparison a span{display:none}}
