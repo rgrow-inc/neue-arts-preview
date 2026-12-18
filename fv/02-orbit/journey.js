@@ -277,7 +277,7 @@
   }
   function draw(now) {
     frame = null;
-    if (!render || !visible || document.hidden || reduce.matches) return;
+    if (!render || !visible || document.hidden) return;
     if (dirty || now - last >= 32) {
       elapsed += Math.min(.06, (now - last) / 1000);
       last = now;

@@ -342,3 +342,9 @@ footer {background:linear-gradient(#081329c4,#060e1ff7);border-top:1px solid var
   .rays .tracer {stroke-width:5}
 }
 @media(prefers-reduced-motion:reduce) {.tracer {display:none}}
+.orbit-story:not(.painted) canvas,.union:not(.painted) canvas {visibility:hidden}
+@media (prefers-reduced-motion:reduce) {
+  .painted .north svg {visibility:visible}
+  .orbit-layer canvas,.union canvas {visibility:hidden}
+  .orbit-intro .wordmark,.descend {opacity:1!important}
+}
