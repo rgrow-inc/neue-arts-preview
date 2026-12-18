@@ -58,12 +58,12 @@
     return [Math.cos(a) * r, Math.sin(a) * r];
   });
   function compass(x, y, radius, progress, t) {
-    const p = ease(.55, .96, progress);
+    const p = ease(.42, .94, progress);
     if (!p) return;
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate((1 - p) * -.42);
-    const length = radius * .87 * (.44 + .56 * p);
+    const length = radius * .87 * (.32 + .68 * p);
     glow(bloom, 0, 0, radius * 1.45, .18 * p);
 
     const face = ctx.createLinearGradient(0, -length, 0, length);
@@ -130,7 +130,7 @@
     return (t, top) => {
       const scroll = clamp(-top / height), p = ease(.015, .955, scroll);
       const bend = Math.sin(pi * p);
-      const fold = ease(.22, .95, p);
+      const fold = ease(.15, .94, p);
       const travel = ease(.05, .97, p);
       const x = mix(w / 2, endX, travel);
       const y = mix(startY, endY, travel) - bend * h * .036;
