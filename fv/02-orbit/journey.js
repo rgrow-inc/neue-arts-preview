@@ -123,6 +123,14 @@
     const logoWidth = word.offsetWidth;
     const logoHeight = word.offsetHeight;
     const height = intro.offsetHeight;
+
+
+    const atmosphere = document.createElement('canvas');
+    atmosphere.width = Math.ceil(w / 4);
+    atmosphere.height = Math.ceil(h / 4);
+    const haze = atmosphere.getContext('2d');
+    haze.scale(atmosphere.width / w, atmosphere.height / h);
+    haze.globalCompositeOperation = 'lighter';
     const sheen = ctx.createLinearGradient(.05 * w, h * .22, .95 * w, .76 * h);
     for (const [pos,a] of [[0,.15],[.17,.93],[.41,.34],[.6,.14],[.87,.9],[1,.38]]) {
       sheen.addColorStop(pos, 'rgba(209,229,255,' + a + ')');
@@ -155,14 +163,19 @@
         return [x + aX * radius * c, y + radius * (aY * s - (tilt + drift) * c)];
       }
 
+      haze.clearRect(0, 0, w, h);
       for (let i = 0; i < 72; i++) {
         const a = i * tau / 72;
         const [px, py] = point(a);
         const power = .42 + .28 * Math.sin(2 * a + t * .06);
         const r = mix(126 * size, ring * .44, p);
-        glow(bloom, px, py, r, power * .113 * gap(a) * clearance(px, py));
-        glow(blue, px, py, r * .5, power * .18 * gap(a));
+        haze.globalAlpha = power * .113 * gap(a) * clearance(px, py);
+        haze.drawImage(bloom, px - r, py - r, r * 2, r * 2);
+        haze.globalAlpha = power * .18 * gap(a);
+        haze.drawImage(blue, px - .5 * r, py - .5 * r, r, r);
       }
+      ctx.globalAlpha = 1;
+      ctx.drawImage(atmosphere, 0, 0, w, h);
       for (const [r, drift, alpha] of [[1.034,.021,.21],[.967,-.032,.2],[1,0,.95]]) {
         ctx.strokeStyle = sheen;
         ctx.lineWidth = r === 1 ? .96 : .62;
