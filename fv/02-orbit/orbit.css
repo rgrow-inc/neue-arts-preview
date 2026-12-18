@@ -101,13 +101,13 @@ body.orbit-edition {background:var(--night);isolation:isolate;overflow-wrap:brea
   font-size:clamp(14px,1.28vw,20px);margin-top:clamp(20px,3svh,38px);
 }
 .headline p::before,.headline p::after {display:none}
-.story-links,.local-nav {display:flex;gap:clamp(24px,3vw,46px);align-items:center;margin-top:clamp(36px,6svh,72px)}
-.story-links a,.local-nav a,.news-summary .text-link {
+.story-links {display:flex;gap:clamp(24px,3vw,46px);align-items:center;margin-top:clamp(36px,6svh,72px)}
+.story-links a,.news-summary .text-link {
   font:400 14px/1.6 var(--mincho);letter-spacing:.14em;color:var(--ink);border-bottom:1px solid #abc2de75;
   display:inline-flex;align-items:center;gap:1.4em;min-height:44px;padding:6px 0;transition:border-color .3s;
 }
 .story-links a::after {content:"";width:26px;height:6px;border:solid currentColor;border-width:0 1px 1px 0;transform:skewX(40deg) translateY(-1px)}
-:is(.story-links,.local-nav) a:hover,.news-summary .text-link:hover {border-color:white}
+.story-links a:hover,.news-summary .text-link:hover {border-color:white}
 .north {width:min(94%,61svh);justify-self:center;aspect-ratio:1}
 .painted .north svg {visibility:hidden}
 @media (max-aspect-ratio:1/1) {
@@ -271,8 +271,7 @@ footer {background:linear-gradient(#081329c4,#060e1ff7);border-top:1px solid var
 
 
 #statement {padding-bottom:0}
-.local-nav {justify-content:center;margin-top:clamp(16px,3vw,42px)}
-.local-nav a {font-size:14px;border-color:transparent}
+#statement + .company-body {padding-top:clamp(16px,2vw,30px)}
 .company-statement {padding-block:clamp(28px,4vw,60px)}
 .statement-copy h2 {font-weight:400;line-height:1.6;letter-spacing:.06em}
 .statement-copy p,.etymology {line-height:2.15;letter-spacing:.045em;text-align:justify}
@@ -312,8 +311,6 @@ footer {background:linear-gradient(#081329c4,#060e1ff7);border-top:1px solid var
   .company-statement {gap:38px}
   .statement-copy h2 {text-align:center;font-size:clamp(23px,6.8vw,32px);margin-top:0}
   .company-body .section-title h2 {font-size:clamp(25px,7.4vw,43px)}
-  .local-nav {gap:clamp(12px,4.6vw,34px)}
-  .local-nav a {letter-spacing:.065em;font-size:13px}
   .etymology {font-size:15px;letter-spacing:.028em}
   .union {width:110%;margin:0 -5%;height:clamp(170px,51vw,290px)}
   .union .wordmark {width:55%}
