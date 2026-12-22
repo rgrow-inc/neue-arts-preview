@@ -274,6 +274,27 @@ footer {background:linear-gradient(#081329c4,#060e1ff7);border-top:1px solid var
 .policy,.fan-guide,.news-article {max-width:920px}
 .fan-terms,.fan-destination,.notice {background:rgb(6 16 34 / 64%)}
 .news-article h1,.facts a,.privacy-consent a,.statement-divider {color:var(--ink)}
+.release-byline {
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:14px;
+  padding-bottom:clamp(18px,2.5vw,28px);margin-bottom:clamp(16px,2.6vw,32px);border-bottom:1px solid var(--rule);
+  font:400 clamp(16px,1.5vw,20px)/1.7 var(--mincho);letter-spacing:.1em;
+}
+.release-byline img {width:clamp(42px,4vw,54px);height:auto;filter:brightness(0) invert(1)}
+.release-byline [lang=en] {color:var(--muted);font:13px/1.6 var(--roman);letter-spacing:.2em}
+.article-actor {display:flex;align-items:center;flex-wrap:wrap;gap:0 20px}
+.article-actor a {
+  display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;
+  text-decoration-color:#b6cee788;text-underline-offset:5px;
+}
+.article-actor a:is(:hover,:focus-visible) {text-decoration-color:currentColor}
+.article-actor img {flex:none}
+.actor-profile {color:var(--muted);font-size:13px}
+@media (max-width:560px) {
+  .release-byline {grid-template-columns:auto 1fr}
+  .release-byline img {grid-row:1/3}
+  .release-byline [lang=en] {font-size:11px}
+  .article-actor {column-gap:14px}
+}
 .facts,.foot-end,.statement-divider {border-color:var(--rule)}
 .facts div {padding-block:22px}
 .portrait,.thumb {background:#08152a}
