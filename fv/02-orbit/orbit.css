@@ -82,13 +82,13 @@ body.orbit-edition {background:var(--night);isolation:isolate;overflow-wrap:brea
 }
 .orbit-intro .wordmark::before {
   background:
-    radial-gradient(ellipse 29% 36% at 52% 50%,#fff 11%,#f8fcffe6 32%,#d5ecff50 62%,transparent),
-    radial-gradient(ellipse 22% 29% at 32% 52%,#f3f9ffdb 12%,#c5dcf9a6 42%,#94bbf52b 70%,transparent),
-    radial-gradient(ellipse 22% 29% at 68% 48%,#f3f9ffdb 12%,#c5dcf9a6 42%,#94bbf52b 70%,transparent);
+    radial-gradient(ellipse 26% 34% at 52% 50%,#fbfdff 8%,#f4faffe0 32%,#c4dfff46 60%,#8eb7ea0a 84%,transparent),
+    radial-gradient(ellipse 22% 28% at 31% 52%,#e3f0ffcd 10%,#bad6f9a5 42%,#84afeb28 70%,#6998db08 87%,transparent),
+    radial-gradient(ellipse 22% 28% at 69% 48%,#e3f0ffcd 10%,#bad6f9a5 42%,#84afeb28 70%,#6998db08 87%,transparent);
 }
 .orbit-intro .wordmark::after {
   z-index:-2;transform:rotate(-14deg);
-  background:radial-gradient(ellipse 48% 41%,#e7f5ff,#adcefcad 33%,#73acf03b 61%,#5085cc14 80%,transparent);
+  background:radial-gradient(ellipse 48% 41%,#d6eafa,#9ebfec96 33%,#639be82d 61%,#5085cc0e 80%,transparent);
 }
 @media (prefers-reduced-motion:no-preference) {
   .orbit-intro .wordmark svg>path:last-child {animation:star-reflection 6s ease-in-out infinite}
