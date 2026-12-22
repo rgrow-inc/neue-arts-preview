@@ -1,0 +1,55 @@
+body.orbit-edition:not(.night) {
+  --dusk:0;
+  --nightfall:0;
+  --header-shade:0;
+  --mark:1;
+  --cue:1;
+  background:#f4f7fb;
+}
+body:not(.night) main::before {
+  content:"";position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:linear-gradient(152deg,
+    hsl(213 42% calc(95% - 72% * var(--dusk))),
+    hsl(214 51% calc(100% - 60% * var(--dusk))) 41%,
+    hsl(212 45% calc(98% - 54% * var(--dusk))) 65%,
+    hsl(214 38% calc(92% - 62% * var(--dusk))));
+}
+.orbit-edition:not(.night)::before {opacity:var(--nightfall)}
+.orbit-edition:not(.night)::after {filter:brightness(calc(.35 + .65 * var(--dusk)))}
+.orbit-intro .wordmark::before,.orbit-intro .wordmark::after {content:none}
+.orbit-story:not(.painted) .orbit-intro::before {
+  box-shadow:none;border-color:#7794b8;opacity:var(--mark);
+  top:51%;width:87.6%;height:45.4%;
+  transform:translateY(-50%) skewY(atan2(-17svh,43.8vw));
+}
+@media (max-aspect-ratio:1/1) {
+  .orbit-story:not(.painted) .orbit-intro::before {
+    width:95.8%;height:57.6%;transform:translateY(-50%) skewY(atan2(-12.2svh,47.9vw));
+  }
+}
+.orbit-story:not(.painted) .wordmark {opacity:var(--mark)!important}
+.orbit-story:not(.painted) .descend {opacity:var(--cue)!important}
+.descend {color:#40597a}
+.descend::after {background-image:linear-gradient(to bottom,#718eb333,#324c72,#718eb333,#718eb333)}
+
+
+.orbit-edition:not(.night) .masthead-home {
+  background:none;backdrop-filter:none;
+}
+body:not(.night) .masthead-home::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,#040b19f7,#060e1fe8 72%,#060e1fce);
+  backdrop-filter:blur(12px);opacity:var(--header-shade);
+}
+.orbit-edition.day .masthead-home,.day #menu,.day #menu .menu-head,.day #menu .menu-panel,
+.day #menu .menu-btn,.day #menu .menu-caption span {color:var(--navy)}
+.day .masthead-home .desktop {color:color-mix(in srgb,var(--navy),black calc(215% * var(--dusk)))}
+.day .masthead-home .desktop small {color:inherit}
+body:not(.day,.night) .masthead-home .desktop small {
+  color:color-mix(in srgb,white,#c4d4e9 clamp(0%,calc(200% * var(--header-shade) - 100%),100%));
+}
+.day .masthead-home .desktop a span::before {box-shadow:none}
+.day .brand img {filter:none}
+.day #menu,.day #menu .menu-head {background:#f4f7fb}
+.day #menu .menu-panel {background:linear-gradient(152deg,#f4f7fb,#fff 48%,#e4eaf3)}
+.day #menu :focus-visible,.day .masthead-home :focus-visible,.descend:focus-visible {outline-color:currentColor}
