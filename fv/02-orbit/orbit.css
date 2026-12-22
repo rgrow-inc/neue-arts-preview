@@ -72,9 +72,31 @@ body.orbit-edition {background:var(--night);isolation:isolate;overflow-wrap:brea
 }
 .wordmark {position:absolute;top:51%;left:50%;transform:translate(-50%,-50%);width:min(46vw,86svh);pointer-events:none}
 .wordmark svg,.north svg,.diagram svg {display:block;width:100%;overflow:visible}
-.wordmark path,.north path,.engraving path[fill] {fill:#f5f8ff}
-.wordmark path[fill="#A0A0A0"] {fill:#b4cae5}
-.wordmark svg>path:last-child,.north path {fill:white;filter:drop-shadow(0 0 6px #b2d6ff)}
+.company-origin .wordmark path,.north path,.engraving path[fill] {fill:#f5f8ff}
+.company-origin .wordmark path[fill="#A0A0A0"] {fill:#b4cae5}
+.company-origin .wordmark svg>path:last-child,.north path {fill:white;filter:drop-shadow(0 0 6px #b2d6ff)}
+
+
+.orbit-intro .wordmark::before,.orbit-intro .wordmark::after {
+  content:"";position:absolute;inset:-200% -50%;z-index:-1;
+}
+.orbit-intro .wordmark::before {
+  background:
+    radial-gradient(ellipse 29% 36% at 52% 50%,#fff 11%,#f8fcffe6 32%,#d5ecff50 62%,transparent),
+    radial-gradient(ellipse 22% 29% at 32% 52%,#f3f9ffdb 12%,#c5dcf9a6 42%,#94bbf52b 70%,transparent),
+    radial-gradient(ellipse 22% 29% at 68% 48%,#f3f9ffdb 12%,#c5dcf9a6 42%,#94bbf52b 70%,transparent);
+}
+.orbit-intro .wordmark::after {
+  z-index:-2;transform:rotate(-14deg);
+  background:radial-gradient(ellipse 48% 41%,#e7f5ff,#adcefcad 33%,#73acf03b 61%,#5085cc14 80%,transparent);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .orbit-intro .wordmark svg>path:last-child {animation:star-reflection 6s ease-in-out infinite}
+  @keyframes star-reflection {
+    0%,38%,62%,100% {fill-opacity:1}
+    47% {fill-opacity:.82}
+  }
+}
 .descend {
   position:absolute;bottom:max(0px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
   display:flex;flex-direction:column;align-items:center;justify-content:end;gap:13px;min-height:44px;
@@ -112,6 +134,8 @@ body.orbit-edition {background:var(--night);isolation:isolate;overflow-wrap:brea
 .painted .north svg {visibility:hidden}
 @media (max-aspect-ratio:1/1) {
   .orbit-intro .wordmark {width:68vw}
+  .orbit-intro .wordmark::before {transform:scale(.98,1.21)}
+  .orbit-intro .wordmark::after {transform:scale(.78,1.69) rotate(-20deg)}
 }
 @media (max-aspect-ratio:3/4) {
   .orbit-intro .wordmark {width:74vw}
