@@ -1,3 +1,4 @@
+/* Load after the theme. The original brand navy remains the base of the sky. */
 :root {
   --ink:#f5f8ff;
   --muted:#bbcce4;
@@ -59,7 +60,7 @@ body.orbit-edition {background:var(--night);isolation:isolate;overflow-wrap:brea
   :root {--masthead-height:56px}
 }
 
-
+/* Intro occupies one natural viewport. The sky stays in place for one more. */
 .orbit-story,.orbit-intro,#about,.about-grid,.north,.union,.diagram {position:relative}
 .orbit-intro,#about,.orbit-layer canvas {height:100vh;height:100svh}
 .orbit-intro {overflow:hidden;display:grid;place-items:center}
@@ -76,7 +77,7 @@ body.orbit-edition {background:var(--night);isolation:isolate;overflow-wrap:brea
 .company-origin .wordmark path[fill="#A0A0A0"] {fill:#b4cae5}
 .company-origin .wordmark svg>path:last-child,.north path {fill:white;filter:drop-shadow(0 0 6px #b2d6ff)}
 
-
+/* The intro keeps the SVG fills. Both layers of light follow its scroll fade. */
 .orbit-intro .wordmark::before,.orbit-intro .wordmark::after {
   content:"";position:absolute;inset:-200% -50%;z-index:-1;
 }
@@ -117,7 +118,7 @@ body.orbit-edition {background:var(--night);isolation:isolate;overflow-wrap:brea
 .headline {padding:0 0 0 5%;text-align:left;background:transparent;color:var(--ink)}
 .headline h1 {font:400 clamp(25px,3.32vw,49px)/1.65 var(--mincho);letter-spacing:.07em}
 .copy-line {justify-content:flex-start}
-.copy-line small {font-size:.78em}
+.copy-line .copy-small {font-size:.78em;letter-spacing:.07em}
 .headline p {
   justify-content:flex-start;letter-spacing:.17em;color:#c2d9f7;
   font-size:clamp(14px,1.28vw,20px);margin-top:clamp(20px,3svh,38px);
@@ -162,7 +163,7 @@ body.orbit-edition {background:var(--night);isolation:isolate;overflow-wrap:brea
   .story-links a::after {width:20px}
 }
 
-
+/* Spacious lists and photographs over the quieter portions of the sky. */
 .home-news,.home-cast,.casting,.news-paper,.cast-listing,.banner,main:has(> .cast-listing) {background:transparent}
 .home-news,.news-paper,.home-cast,.cast-listing {--rule:#b6cee74d;--muted:#bccfe8}
 .home-news {
@@ -251,9 +252,20 @@ footer {background:linear-gradient(#081329c4,#060e1ff7);border-top:1px solid var
   .footbrand {font-size:16px}
 }
 
-
-
+/* Shared page headings and reading surfaces. */
+/* Keep the fixed page sky uninterrupted through all secondary headings. */
 .orbit-edition .masthead:not(.masthead-home) {background:rgb(5 14 31 / 82%)}
+/* Japanese first in the document, English above it on screen. */
+.sr-only {
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;
+}
+.paired {display:flex;flex-direction:column;align-items:inherit;align-self:stretch}
+.banner h2.paired {
+  font:400 clamp(26px,4vw,56px)/1.16 var(--roman);text-transform:uppercase;letter-spacing:.105em;
+}
+.brand img,.footbrand img,.monogram img,.placeholder img,.article-content img {height:auto}
+.placeholder img {max-height:100%;object-fit:contain}
 .banner {padding:clamp(54px,7vw,100px) 0 clamp(18px,2vw,36px)}
 .banner,.banner .wrap {border:0;background:transparent;box-shadow:none}
 .banner::before,.banner::after,.banner .wrap::before,.banner .wrap::after {content:none}
@@ -293,11 +305,11 @@ footer {background:linear-gradient(#081329c4,#060e1ff7);border-top:1px solid var
   .banner {padding:56px 0 16px}
 }
 
-
+/* Company. The two halves share the supplied lettering and axis. */
 #statement {padding-bottom:0}
 #statement + .company-body {padding-top:clamp(16px,2vw,30px)}
 .company-statement {padding-block:clamp(28px,4vw,60px);isolation:isolate}
-
+/* Keep the two-colour SVG untouched. Only the light behind its grid cell is blurred. */
 .company-statement::before,.statement-logo {grid-area:1 / 1}
 .company-statement::before {
   content:"";pointer-events:none;z-index:-1;justify-self:center;
@@ -305,7 +317,10 @@ footer {background:linear-gradient(#081329c4,#060e1ff7);border-top:1px solid var
   background:radial-gradient(ellipse 55% 57%,#fff 38%,#ebf3ff 57%,#c2d6eeeb 78%,#acc6edc4);
   border-radius:34%;transform:scale(1.36,1.54);filter:blur(min(2.8vw,33px));
 }
-.statement-copy h2 {font-weight:400;line-height:1.6;letter-spacing:.06em}
+.statement-copy .statement-lead {
+  margin:12px 0 20px;font:400 clamp(32px,3.2vw,47px)/1.6 var(--mincho);
+  letter-spacing:.06em;text-align:start;overflow-wrap:anywhere;
+}
 .statement-copy p,.etymology {line-height:2.15;letter-spacing:.045em;text-align:justify}
 .company-body #brand-origin {margin-top:clamp(58px,9vw,132px);padding-top:clamp(14px,2.6vw,42px)}
 #brand-origin .section-title {align-items:center}
@@ -342,7 +357,7 @@ footer {background:linear-gradient(#081329c4,#060e1ff7);border-top:1px solid var
   .company-statement::before,.statement-logo {width:42%;margin-top:0}
   .company-statement::before {transform:scale(1.48,1.3);filter:blur(min(3.45vw,15px))}
   .company-statement {gap:38px}
-  .statement-copy h2 {text-align:center;font-size:clamp(23px,6.8vw,32px);margin-top:0}
+  .statement-copy .statement-lead {text-align:center;font-size:clamp(23px,6.8vw,32px);margin-top:0}
   .company-body .section-title h2 {font-size:clamp(25px,7.4vw,43px)}
   .etymology {font-size:15px;letter-spacing:.028em}
   .union {width:110%;margin:0 -5%;height:clamp(170px,51vw,290px)}
