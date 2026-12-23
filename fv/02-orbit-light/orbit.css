@@ -304,6 +304,7 @@ footer {background:linear-gradient(#081329c4,#060e1ff7);border-top:1px solid var
 .profile {--section-gap:clamp(48px,7vw,100px)}
 .profile > .profile-grid {margin-bottom:var(--section-gap)}
 .profile > #works + .history {margin-top:var(--section-gap)}
+.profile > .history > .news-list + .text-link {display:flex;width:fit-content;margin-inline:auto}
 .credit + .credit {margin-top:clamp(56px,7vw,96px)}
 .credit h3:focus-visible {outline:none;text-decoration:underline 2px;text-underline-offset:.28em}
 .work-type {margin-right:.8em;font-size:.88em;color:var(--muted)}
