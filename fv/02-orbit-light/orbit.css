@@ -299,7 +299,34 @@ footer {background:linear-gradient(#081329c4,#060e1ff7);border-top:1px solid var
 .facts div {padding-block:22px}
 .portrait,.thumb {background:#08152a}
 .thumb[aria-pressed=true] {border-color:var(--ink)}
-.works-categories button[aria-pressed=true],.news-categories a[aria-current=true],.news-pagination .current {
+/* Actor pages only. The light export also loads these rules after the shared FV stylesheet. */
+.orbit-edition:has(#works) .masthead {-webkit-backdrop-filter:blur(12px)}
+.profile {--section-gap:clamp(48px,7vw,100px)}
+.profile > .profile-grid {margin-bottom:var(--section-gap)}
+.profile > #works + .history {margin-top:var(--section-gap)}
+.credit + .credit {margin-top:clamp(56px,7vw,96px)}
+.credit h3:focus-visible {outline:none;text-decoration:underline 2px;text-underline-offset:.28em}
+.work-type {margin-right:.8em;font-size:.88em;color:var(--muted)}
+.works-categories a {
+  display:flex;align-items:center;flex:none;min-height:44px;padding:8px 14px;
+  line-height:1.5;transition:background-color var(--hover-time),color var(--hover-time);
+}
+.works-categories a:focus-visible {outline-offset:-3px;outline-color:currentColor}
+.works-categories a:is(:hover,:focus-visible) {background:var(--paper)}
+.works-categories a[aria-current=location] {font-weight:650}
+@media (max-width:720px) {
+  .profile {--section-gap:64px;--category-height:45px}
+  .works-categories {
+    position:sticky;top:var(--masthead-block,var(--masthead-height));z-index:1;
+    height:var(--category-height);gap:0;background:var(--glass);
+  }
+  .works-categories a {
+    flex:1 0 auto;justify-content:center;padding-inline:4px;white-space:nowrap;
+    font-size:clamp(13px,3.9vw,16px);
+  }
+  .credit h3 {scroll-margin-top:var(--category-height)}
+}
+.works-categories a[aria-current=location],.news-categories a[aria-current=true],.news-pagination .current {
   background:#e7f1ff;color:var(--navy);border-color:#e7f1ff;
 }
 .news-categories a,.news-pagination a.page-numbers {

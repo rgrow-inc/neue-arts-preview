@@ -118,28 +118,36 @@ compactHeader.addEventListener('change', () => {
   }
 });
 
-const workCategories = document.querySelector('.works-categories');
-if (workCategories) {
-  const buttons = Array.from(workCategories.querySelectorAll('button'));
-  function selectCategory(selected) {
-    for (const button of buttons) {
-      const active = button === selected;
-      button.setAttribute('aria-pressed', String(active));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+const workLinks = Array.from(document.querySelectorAll('.works-categories a'));
+if (workLinks.length) {
+  // Native links handle focus, reduced-motion scrolling and browser history.
+  const headings = workLinks.map(link => document.getElementById(link.hash.slice(1)));
+  const root = document.documentElement;
+  let current;
+  function updateCategory() {
+    const edge = parseFloat(getComputedStyle(root).scrollPaddingTop) +
+      parseFloat(getComputedStyle(headings[0]).scrollMarginTop);
+    // History restoration can leave a little extra space above the heading in WebKit.
+    const threshold = edge + headings[0].getBoundingClientRect().height;
+    let index = 0;
+    for (const [i, heading] of headings.entries()) {
+      if (heading.getBoundingClientRect().top <= threshold) index = i;
     }
+    // Short final sections can reach the document end before reaching the header.
+    if (window.scrollY + root.clientHeight >= root.scrollHeight - 1) {
+      const target = headings.findIndex(heading => '#' + heading.id === location.hash &&
+        heading.getBoundingClientRect().top >= edge - 1);
+      index = target < 0 ? headings.length - 1 : target;
+    }
+    if (current === workLinks[index]) return;
+    current?.removeAttribute('aria-current');
+    current = workLinks[index];
+    current.setAttribute('aria-current', 'location');
   }
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      if (button.getAttribute('aria-pressed') === 'true') return;
-      selectCategory(button);
-      const panel = document.getElementById(button.getAttribute('aria-controls'));
-      if (!compactHeader.matches && panel.getBoundingClientRect().top < masthead.getBoundingClientRect().bottom) {
-        panel.scrollIntoView({block:'start', behavior:'instant'});
-      }
-    });
-  }
-  if (buttons.length) {
-    selectCategory(buttons[0]);
-    workCategories.hidden = false;
-  }
+  window.addEventListener('scroll', updateCategory, {passive:true});
+  window.addEventListener('hashchange', updateCategory);
+  window.addEventListener('pageshow', updateCategory);
+  window.addEventListener('resize', updateCategory);
+  new ResizeObserver(updateCategory).observe(document.querySelector('.works-layout'));
+  updateCategory();
 }
